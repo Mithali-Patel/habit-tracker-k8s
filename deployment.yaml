@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: habit-tracker
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: habit-tracker
+
+  template:
+    metadata:
+      labels:
+        app: habit-tracker
+
+    spec:
+      containers:
+      - name: habit-tracker
+        image: habit-tracker:v1
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 5000
